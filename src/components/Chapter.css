@@ -1,0 +1,119 @@
+.chapter {
+  padding: 14px;
+}
+.chapter__frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--green-950);
+  color: var(--ivory);
+  min-height: clamp(640px, 95vh, 900px);
+  display: flex;
+}
+.chapter__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.chapter__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(15, 32, 24, 0.82) 0%, rgba(15, 32, 24, 0.25) 45%, rgba(15, 32, 24, 0.85) 100%);
+}
+.chapter__inner {
+  position: relative;
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: clamp(3.5rem, 7vw, 6.5rem) var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto 1fr auto;
+  gap: 2rem;
+}
+.chapter__title {
+  grid-column: 1 / 10;
+  font-size: clamp(3rem, 1.6rem + 6vw, 8rem);
+  font-weight: 300;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+.chapter__title em {
+  color: var(--champagne-soft);
+}
+.chapter__words {
+  grid-column: 11 / 13;
+  justify-self: end;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1rem;
+  border-left: 1px solid rgba(244, 239, 229, 0.5);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  line-height: 2.1;
+  text-transform: uppercase;
+  color: rgba(244, 239, 229, 0.85);
+}
+.chapter__inset {
+  grid-column: 9 / 12;
+  grid-row: 3;
+  align-self: end;
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  max-height: 360px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.5);
+}
+.chapter__inset img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.chapter__text {
+  grid-column: 1 / 7;
+  grid-row: 3;
+  align-self: end;
+  max-width: 30rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 1rem + 0.6vw, 1.5rem);
+  font-weight: 330;
+  line-height: 1.45;
+  color: rgba(244, 239, 229, 0.9);
+}
+
+@media (max-width: 900px) {
+  .chapter__title {
+    grid-column: 1 / -1;
+  }
+  .chapter__words {
+    grid-column: 1 / -1;
+    justify-self: start;
+    grid-row: 2;
+    align-self: start;
+  }
+  .chapter__inset {
+    grid-column: 7 / -1;
+    grid-row: 4;
+  }
+  .chapter__text {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 640px) {
+  .chapter {
+    padding: 8px;
+  }
+  .chapter__frame {
+    border-radius: 20px;
+  }
+  .chapter__inset {
+    grid-column: 4 / -1;
+  }
+}

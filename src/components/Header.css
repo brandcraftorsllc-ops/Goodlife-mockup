@@ -1,0 +1,219 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  padding: 1.6rem calc(14px + var(--gutter) * 0.6) 0;
+  transition: padding 0.5s var(--ease);
+  pointer-events: none;
+}
+.header > * {
+  pointer-events: auto;
+}
+.header__bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: 0.55rem 0.55rem 0.55rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: background 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.5s var(--ease);
+}
+.header.is-solid {
+  padding-top: 0.75rem;
+}
+.header.is-solid .header__bar {
+  background: rgba(251, 248, 242, 0.86);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border-color: var(--line);
+  box-shadow: 0 10px 40px -22px rgba(15, 32, 24, 0.45);
+}
+
+.header__nav {
+  display: flex;
+  gap: 2rem;
+}
+.header__nav a,
+.header__phone {
+  position: relative;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(244, 239, 229, 0.88);
+  transition: color 0.3s;
+}
+.header__nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s var(--ease);
+}
+.header__nav a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.header__nav a:hover {
+  color: #fff;
+}
+.is-solid .header__nav a,
+.is-solid .header__phone {
+  color: var(--ink-soft);
+}
+.is-solid .header__nav a:hover {
+  color: var(--green-900);
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+.header__phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.header__phone .icon {
+  color: var(--champagne);
+}
+.header__cta {
+  padding: 0.85rem 1.35rem;
+  border-radius: 999px;
+  background: var(--ivory);
+  color: var(--green-900);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background 0.3s, color 0.3s;
+}
+.header__cta:hover {
+  background: var(--champagne-soft);
+}
+.is-solid .header__cta {
+  background: var(--green-800);
+  color: var(--ivory);
+}
+.is-solid .header__cta:hover {
+  background: var(--green-900);
+}
+
+.header__toggle {
+  display: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 239, 229, 0.4);
+  background: transparent;
+  color: var(--ivory);
+  cursor: pointer;
+}
+.is-solid .header__toggle {
+  border-color: var(--line);
+  color: var(--green-900);
+}
+
+/* ---------- Mobile menu ---------- */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: var(--paper);
+  padding: 7.5rem var(--gutter) 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+}
+.mobile-menu[hidden] {
+  display: none;
+}
+.mobile-menu nav {
+  display: flex;
+  flex-direction: column;
+}
+.mobile-menu nav a {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 7vw, 2.6rem);
+  font-weight: 350;
+  letter-spacing: -0.02em;
+  color: var(--green-900);
+  animation: menu-in 0.6s var(--ease) both;
+  animation-delay: calc(var(--i) * 60ms);
+}
+.mobile-menu__num {
+  font-family: var(--font-sans);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.15em;
+  color: var(--champagne);
+}
+.mobile-menu__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: flex-start;
+  padding-top: 2rem;
+}
+.mobile-menu__phone {
+  font-weight: 600;
+  color: var(--green-800);
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (max-width: 1080px) {
+  .header__nav {
+    display: none;
+  }
+  .header__toggle {
+    display: grid;
+  }
+}
+@media (max-width: 640px) {
+  .header {
+    padding: 1rem 1rem 0;
+  }
+  .header__bar {
+    padding-left: 1rem;
+  }
+  .header__phone span,
+  .header__cta {
+    display: none;
+  }
+  .header__phone {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid rgba(244, 239, 229, 0.4);
+  }
+  .is-solid .header__phone {
+    border-color: var(--line);
+  }
+  .header__actions {
+    gap: 0.5rem;
+  }
+}

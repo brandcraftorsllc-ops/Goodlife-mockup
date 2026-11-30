@@ -1,0 +1,210 @@
+.doors {
+  background: var(--green-900);
+  color: var(--ivory);
+  position: relative;
+  overflow: hidden;
+}
+.doors::before {
+  /* faint arch motif echoing the logo's house-shaped key */
+  content: '';
+  position: absolute;
+  right: -12vw;
+  top: -18vw;
+  width: 52vw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(198, 166, 107, 0.16);
+  box-shadow: 0 0 0 4vw rgba(198, 166, 107, 0.03), 0 0 0 8vw rgba(198, 166, 107, 0.025);
+  pointer-events: none;
+}
+.doors__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.doors__head .eyebrow {
+  order: 2;
+}
+.doors__title {
+  font-size: var(--fs-h2);
+  max-width: 13ch;
+}
+.doors__title em {
+  color: var(--champagne-soft);
+}
+
+.doors__track {
+  display: flex;
+  gap: 14px;
+  height: clamp(520px, 62vh, 640px);
+}
+.door {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  transition: flex 0.9s var(--ease);
+}
+.door.is-active {
+  flex: 2.4;
+  cursor: default;
+}
+.door__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transform: scale(1.06);
+  filter: saturate(0.55) brightness(0.9);
+  transition: transform 1.2s var(--ease), filter 0.9s var(--ease);
+}
+.door.is-active .door__img {
+  transform: scale(1);
+  filter: saturate(1) brightness(1);
+}
+.door__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, rgba(15, 32, 24, 0.92) 0%, rgba(15, 32, 24, 0.35) 55%, rgba(15, 32, 24, 0.15) 100%);
+}
+.door__number {
+  position: absolute;
+  top: 1.4rem;
+  left: 1.6rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--champagne-soft);
+}
+.door__body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1.6rem;
+}
+.door__kicker {
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  margin-bottom: 0.7rem;
+}
+.door__title {
+  font-size: var(--fs-h3);
+  line-height: 1.08;
+  max-width: 16ch;
+}
+.door__reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.8s var(--ease), opacity 0.6s var(--ease);
+}
+.door__reveal > div {
+  overflow: hidden;
+}
+.door.is-active .door__reveal {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition-delay: 0.2s;
+}
+.door__text {
+  max-width: 32rem;
+  margin-top: 1rem;
+  color: rgba(244, 239, 229, 0.82);
+}
+.door__link {
+  margin-top: 1.4rem;
+  color: var(--champagne-soft);
+}
+
+/* ---------- Partners strip ---------- */
+.partners {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: center;
+  gap: 1rem 2.5rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--line-light);
+}
+.partners__label {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--champagne-soft);
+}
+.partners__list {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.partners__list li {
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--line-light);
+  border-radius: 999px;
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.partners__text {
+  color: rgba(244, 239, 229, 0.7);
+  font-size: var(--fs-small);
+}
+.partners__link {
+  color: var(--ivory);
+}
+
+@media (max-width: 1100px) {
+  .partners {
+    grid-template-columns: 1fr auto;
+  }
+  .partners__text {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}
+@media (max-width: 900px) {
+  .doors__track {
+    flex-direction: column;
+    height: auto;
+  }
+  .door,
+  .door.is-active {
+    flex: none;
+    min-height: 460px;
+  }
+  .door__img {
+    filter: none;
+    transform: none;
+  }
+  .door__shade {
+    background: linear-gradient(0deg, rgba(15, 32, 24, 0.96) 0%, rgba(15, 32, 24, 0.8) 45%, rgba(15, 32, 24, 0.2) 100%);
+  }
+  .door__reveal {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+@media (max-width: 560px) {
+  .partners {
+    grid-template-columns: 1fr;
+  }
+  .partners__list {
+    flex-wrap: wrap;
+  }
+}
